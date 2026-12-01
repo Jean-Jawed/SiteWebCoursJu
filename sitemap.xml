@@ -4,7 +4,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://cours-julien.fr/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://cours-julien.fr/"/>
@@ -13,7 +13,7 @@
   </url>
   <url>
     <loc>https://cours-julien.fr/en/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://cours-julien.fr/"/>
@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://cours-julien.fr/lieux.html</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://cours-julien.fr/lieux.html"/>
@@ -31,7 +31,7 @@
   </url>
   <url>
     <loc>https://cours-julien.fr/en/places.html</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://cours-julien.fr/lieux.html"/>
@@ -440,6 +440,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cours-julien.fr/lieux/brulerie-moka.html"/>
   </url>
   <url>
+    <loc>https://cours-julien.fr/lieux/cafe-de-olla.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cours-julien.fr/lieux/cafe-de-olla.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cours-julien.fr/en/places/cafe-de-olla.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cours-julien.fr/lieux/cafe-de-olla.html"/>
+  </url>
+  <url>
+    <loc>https://cours-julien.fr/en/places/cafe-de-olla.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cours-julien.fr/lieux/cafe-de-olla.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cours-julien.fr/en/places/cafe-de-olla.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cours-julien.fr/lieux/cafe-de-olla.html"/>
+  </url>
+  <url>
     <loc>https://cours-julien.fr/lieux/cafe-de-coiffe.html</loc>
     <lastmod>2026-10-30</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://cours-julien.fr/lieux/cafe-de-coiffe.html"/>
@@ -550,6 +564,20 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://cours-julien.fr/lieux/chez-mameto.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://cours-julien.fr/en/places/chez-mameto.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cours-julien.fr/lieux/chez-mameto.html"/>
+  </url>
+  <url>
+    <loc>https://cours-julien.fr/lieux/cigalo.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cours-julien.fr/lieux/cigalo.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cours-julien.fr/en/places/cigalo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cours-julien.fr/lieux/cigalo.html"/>
+  </url>
+  <url>
+    <loc>https://cours-julien.fr/en/places/cigalo.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cours-julien.fr/lieux/cigalo.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cours-julien.fr/en/places/cigalo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cours-julien.fr/lieux/cigalo.html"/>
   </url>
   <url>
     <loc>https://cours-julien.fr/lieux/cine-bar.html</loc>
@@ -1491,14 +1519,14 @@
   </url>
   <url>
     <loc>https://cours-julien.fr/lieux/le-vice-versa.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://cours-julien.fr/lieux/le-vice-versa.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://cours-julien.fr/en/places/le-vice-versa.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cours-julien.fr/lieux/le-vice-versa.html"/>
   </url>
   <url>
     <loc>https://cours-julien.fr/en/places/le-vice-versa.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://cours-julien.fr/lieux/le-vice-versa.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://cours-julien.fr/en/places/le-vice-versa.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cours-julien.fr/lieux/le-vice-versa.html"/>
@@ -1586,6 +1614,20 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://cours-julien.fr/lieux/limmat.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://cours-julien.fr/en/places/limmat.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cours-julien.fr/lieux/limmat.html"/>
+  </url>
+  <url>
+    <loc>https://cours-julien.fr/lieux/livresse-du-gout.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cours-julien.fr/lieux/livresse-du-gout.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cours-julien.fr/en/places/livresse-du-gout.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cours-julien.fr/lieux/livresse-du-gout.html"/>
+  </url>
+  <url>
+    <loc>https://cours-julien.fr/en/places/livresse-du-gout.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cours-julien.fr/lieux/livresse-du-gout.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cours-julien.fr/en/places/livresse-du-gout.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cours-julien.fr/lieux/livresse-du-gout.html"/>
   </url>
   <url>
     <loc>https://cours-julien.fr/lieux/lollipop-music-store.html</loc>
@@ -1712,6 +1754,20 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://cours-julien.fr/lieux/ocarioca.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://cours-julien.fr/en/places/ocarioca.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cours-julien.fr/lieux/ocarioca.html"/>
+  </url>
+  <url>
+    <loc>https://cours-julien.fr/lieux/paloma.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cours-julien.fr/lieux/paloma.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cours-julien.fr/en/places/paloma.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cours-julien.fr/lieux/paloma.html"/>
+  </url>
+  <url>
+    <loc>https://cours-julien.fr/en/places/paloma.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cours-julien.fr/lieux/paloma.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cours-julien.fr/en/places/paloma.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cours-julien.fr/lieux/paloma.html"/>
   </url>
   <url>
     <loc>https://cours-julien.fr/lieux/panpan-zerotti.html</loc>
