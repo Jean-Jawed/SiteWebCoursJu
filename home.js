@@ -2,12 +2,12 @@
 // home.js — Page d'accueil « fanzine »
 // ---------------------------------------------------------------------
 // - Numéro et saison du fanzine (N° 07 — Automne 2026, puis un par saison)
-// - Couverture : 5 photos tirées au hasard à chaque visite (couverture.json,
+// - Couverture : photos épinglées sur le plan, tirées au hasard à chaque visite (couverture.json,
 //   préparé par scripts/build-couverture.py depuis images/originaux/couverture/)
 // - Frise : façades en boucle (défilable à la main)
-// - p. 1 Par envie : compteurs + aperçu d'un lieu de l'envie survolée
+// - Couverture : le plan du quartier, un point par lieu (écrit par build-lieux.js),
+//   et « Tu as envie de… » qui allume sur le plan les points d'une envie
 // - p. 2 Coups de cœur : trois à la fois, « D'autres coups de cœur » pour la suite
-// - p. 3 Le plan : points des lieux sur le plan stylisé (images/plan-quartier.svg)
 // - Apparition des objets au défilement
 // Les lieux viennent de Firestore (data-loader.js, avec cache hors ligne).
 // =====================================================================
@@ -254,18 +254,56 @@ function initPose() {
 }
 
 // =====================
-// p. 1 — Par envie
+// Couverture — Tu as envie de… : un tap allume les points de l'envie sur le plan
 // =====================
 function lieuxDeCategories(lieux, cats) {
     return lieux.filter(l => (l.categories || []).some(c => cats.includes(c)));
 }
 
 function initEnvies(lieux, categories) {
-    const preview = document.querySelector('[data-envie-preview]');
-    const previewImg = preview?.querySelector('[data-preview-img]');
-    const previewName = preview?.querySelector('[data-preview-name]');
-    const previewMeta = preview?.querySelector('[data-preview-meta]');
-    let visibles = 0;
+    const cover = document.querySelector('.zine-cover');
+    const dots = () => [...document.querySelectorAll('[data-plan] .zine-plan-dot')];
+    const cta = document.querySelector('[data-cover-cta]');
+    const planLien = document.querySelector('[data-plan-lien]');
+    const ctaDefaut = { href: cta?.getAttribute('href'), html: cta?.innerHTML };
+    let active = null;
+
+    function appliquer(link, envie, items, main) {
+        const allumer = link && link !== active;
+        active = allumer ? link : null;
+        document.querySelectorAll('[data-envie]').forEach(l => {
+            const on = l === active;
+            l.classList.toggle('is-active', on);
+            l.setAttribute('aria-pressed', String(on));
+        });
+        cover?.classList.toggle('has-envie', !!active);
+        dots().forEach(dot => {
+            const cats = (dot.dataset.cats || '').split(' ');
+            dot.classList.toggle('is-on', !!active && cats.some(c => envie.cats.includes(c)));
+        });
+
+        // Sur téléphone, si le plan est sorti de l'écran, on le ramène pour voir les points s'allumer
+        const plan = planLien?.getBoundingClientRect();
+        if (active && plan && plan.top + plan.height * 0.5 < 52) {
+            window.scrollTo({ top: window.scrollY + plan.top - 64, behavior: reduceMotion ? 'auto' : 'smooth' });
+        }
+        // Le tampon du plan compte les lieux de l'envie
+        document.querySelectorAll('.zine-cover-plan-stamp [data-stat="lieux"]').forEach(el => {
+            el.textContent = active ? items.length : lieux.length;
+        });
+
+        if (!cta) return;
+        if (active) {
+            const href = CJ.url('lieux', `?filtre=${encodeURIComponent(main)}#carte`);
+            cta.href = href;
+            cta.innerHTML = `${escapeHtml(CJ.t('home.voirSurCarte', { n: items.length }))} <span aria-hidden="true">→</span>`;
+            if (planLien) planLien.href = href;
+        } else {
+            cta.setAttribute('href', ctaDefaut.href);
+            cta.innerHTML = ctaDefaut.html;
+            if (planLien) planLien.setAttribute('href', ctaDefaut.href);
+        }
+    }
 
     document.querySelectorAll('[data-envie]').forEach(link => {
         const envie = ENVIES[link.dataset.envie];
@@ -275,42 +313,24 @@ function initEnvies(lieux, categories) {
             link.closest('li').hidden = true;
             return;
         }
-        visibles++;
         link.querySelector('.zine-dymo-count').textContent = items.length;
 
-        // Le lien ouvre la catégorie principale de l'envie (la plus fournie)
+        // Le lien (sans JavaScript) ouvre la catégorie principale de l'envie (la plus fournie)
         const main = envie.cats
             .filter(c => categories[c])
             .sort((a, b) => lieuxDeCategories(lieux, [b]).length - lieuxDeCategories(lieux, [a]).length)[0];
-        link.href = CJ.url('lieux', `?filtre=${encodeURIComponent(main)}`);
-        link.addEventListener('click', () => track('home_envie', { envie: link.dataset.envie }));
-
-        const show = () => showPreview(link, items, main);
-        link.addEventListener('pointerenter', show);
-        link.addEventListener('focus', show);
+        link.href = CJ.url('lieux', `?filtre=${encodeURIComponent(main)}#carte`);
+        link.setAttribute('role', 'button');
+        link.setAttribute('aria-pressed', 'false');
+        link.addEventListener('click', e => {
+            e.preventDefault();
+            appliquer(link, envie, items, main);
+            if (active) track('home_envie', { envie: link.dataset.envie });
+        });
+        link.addEventListener('keydown', e => {
+            if (e.key === ' ') { e.preventDefault(); link.click(); }
+        });
     });
-
-    const stat = document.querySelector('[data-stat="envies"]');
-    if (stat) stat.textContent = visibles;
-
-    function showPreview(link, items, main) {
-        if (!preview) return;
-        document.querySelectorAll('.zine-dymo.is-active').forEach(el => el.classList.remove('is-active'));
-        link.classList.add('is-active');
-
-        const withPhoto = items.filter(l => lieuPhotoUrl(l));
-        const lieu = withPhoto[Math.floor(Math.random() * withPhoto.length)] || items[0];
-        previewImg.src = lieuPhotoUrl(lieu, 'vignette') || '';
-        previewImg.alt = lieu.nom;
-        previewName.textContent = lieu.nom;
-        previewMeta.textContent = `${CJ.desc(lieu)} · ${CJ.t('home.voirLes', { n: items.length })}`;
-        preview.href = CJ.url('lieux', `?filtre=${encodeURIComponent(main)}`);
-        preview.hidden = false;
-    }
-
-    // Aperçu par défaut : la première envie visible
-    const first = [...document.querySelectorAll('[data-envie]')].find(l => !l.closest('li').hidden);
-    if (first) first.dispatchEvent(new Event('pointerenter'));
 }
 
 // =====================
@@ -385,17 +405,17 @@ function initCoeurs(lieux, categories) {
 }
 
 // =====================
-// p. 3 — Le plan
+// Couverture — le plan : écrit dans la page par build-lieux.js ;
+// à défaut (page pas encore reconstruite), on le dessine ici
 // =====================
 async function initPlan(lieux, categories) {
     const holder = document.querySelector('[data-plan]');
-    if (!holder) return;
+    if (!holder || holder.querySelector('svg')) return;
 
     let svg;
     try {
         const res = await fetch('/images/plan-quartier.svg');
-        const doc = new DOMParser().parseFromString(await res.text(), 'image/svg+xml');
-        svg = doc.documentElement;
+        svg = new DOMParser().parseFromString(await res.text(), 'image/svg+xml').documentElement;
     } catch (_) {
         return;
     }
@@ -410,24 +430,23 @@ async function initPlan(lieux, categories) {
     group.setAttribute('class', 'zine-plan-dots');
 
     shuffle(lieux.filter(l => l.latitude && l.longitude)).forEach((lieu, i) => {
-        const cat = categories[(lieu.categories || [])[0]];
+        const cats = (lieu.categories || []).filter(c => categories[c]);
         const dot = document.createElementNS(ns, 'circle');
         dot.setAttribute('cx', ((lieu.longitude - lon0) * kx).toFixed(1));
         dot.setAttribute('cy', ((lat0 - lieu.latitude) * ky).toFixed(1));
         dot.setAttribute('r', '11');
-        dot.setAttribute('fill', cat?.couleur || '#e05c2a');
+        dot.setAttribute('fill', categories[cats[0]]?.couleur || '#e05c2a');
         dot.setAttribute('class', 'zine-plan-dot');
-        dot.style.setProperty('--d', `${(i * 0.03).toFixed(2)}s`);
+        dot.dataset.cats = cats.join(' ');
+        dot.style.setProperty('--d', `${(i * 0.006).toFixed(3)}s`);
         group.appendChild(dot);
     });
 
     svg.appendChild(group);
     svg.removeAttribute('width');
     svg.removeAttribute('height');
+    svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
     holder.appendChild(document.importNode(svg, true));
-
-    const minutes = document.querySelector('[data-stat="minutes"]');
-    if (minutes && svg.dataset.maxMinutes) minutes.textContent = svg.dataset.maxMinutes;
 }
 
 // =====================
@@ -451,12 +470,11 @@ async function init() {
         return;
     }
 
-    const stat = document.querySelector('[data-stat="lieux"]');
-    if (stat) stat.textContent = lieux.length;
+    document.querySelectorAll('[data-stat="lieux"]').forEach(el => { el.textContent = lieux.length; });
 
+    await initPlan(lieux, categories);
     initEnvies(lieux, categories);
     initCoeurs(lieux, categories);
-    initPlan(lieux, categories);
 }
 
 init();

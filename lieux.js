@@ -120,6 +120,19 @@ function applyUrlParams() {
         if (!isWide()) switchView('map', { source: 'url' });
         selectLieu(lieuId, { source: 'url' });
     }
+
+    // « Près de moi » (accueil, barre du bas) : carte centrée sur la position du visiteur.
+    // On retire le paramètre pour qu'un rechargement ne redemande pas la position.
+    if (params.get('pres') === '1') {
+        params.delete('pres');
+        const reste = params.toString();
+        history.replaceState(history.state, '', location.pathname + (reste ? `?${reste}` : '') + location.hash);
+        if (!isWide()) switchView('map', { source: 'url', updateHistory: false });
+        if (map && locateOnceBtn) {
+            track('lieux_pres_de_moi', { source: 'url' });
+            locateOnce();
+        }
+    }
 }
 
 // =====================

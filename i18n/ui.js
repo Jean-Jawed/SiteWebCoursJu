@@ -46,6 +46,14 @@
             // Accueil
             'home.coeursVide': 'Pas encore de coups de cœur. <a href="{url}">Parcours tous les lieux</a>.',
             'home.voirLes': 'voir les {n} →',
+            'home.voirSurCarte': { un: 'Le voir sur la carte', plusieurs: 'Les {n} sur la carte' },
+
+            // Barre d'accès rapide (mobile) et raccourci « carte » du bandeau
+            'barre.aria': 'Accès rapide',
+            'barre.carte': 'Carte',
+            'barre.pres': 'Près de moi',
+            'barre.lieux': 'Lieux',
+            'barre.ouvrirCarte': 'Ouvrir la carte des lieux',
             'home.indisponible': 'Les lieux sont momentanément indisponibles. <a href="{url}">Réessayer depuis la page Lieux</a>.',
             'home.edition': 'N° {numero} — {saison} {annee}',
             'home.saison.automne': 'Automne',
@@ -89,6 +97,13 @@
             'lieux.locate.impossible': 'We could not find your position right now.',
             'home.coeursVide': 'No picks yet. <a href="{url}">Browse all the places</a>.',
             'home.voirLes': 'see all {n} →',
+            'home.voirSurCarte': { un: 'See it on the map', plusieurs: 'All {n} on the map' },
+
+            'barre.aria': 'Quick access',
+            'barre.carte': 'Map',
+            'barre.pres': 'Near me',
+            'barre.lieux': 'Places',
+            'barre.ouvrirCarte': 'Open the map of places',
             'home.indisponible': 'Places are temporarily unavailable. <a href="{url}">Try again from the Places page</a>.',
             'home.edition': 'No. {numero} — {saison} {annee}',
             'home.saison.automne': 'Autumn',
@@ -142,4 +157,64 @@
     }
 
     window.CJ = { lang: lang, t: t, url: url, desc: desc, descLang: descLang, catNom: catNom };
+
+    // =====================
+    // Accès à la carte depuis toutes les pages (styles dans style.css) :
+    //   - mobile : barre fixe en bas d'écran « Carte · Près de moi · Lieux »
+    //   - bandeau : icône « carte » à côté du menu (mobile)
+    // Pas sur la page Lieux elle-même (elle a son bouton Carte / Liste) ni sur l'administration.
+    // Sur l'accueil, la barre n'apparaît qu'une fois la couverture (et ses boutons) dépassée.
+    // =====================
+    var ICONES = {
+        carte: '<path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/>',
+        pres: '<circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="8"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/>',
+        lieux: '<path d="M4 6h16M4 12h16M4 18h10"/>'
+    };
+
+    function icone(nom) {
+        return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + ICONES[nom] + '</svg>';
+    }
+
+    function accesCarte() {
+        var chemin = location.pathname;
+        if (/^\/(en\/places|lieux)(\.html)?$/.test(chemin) || /admin/.test(chemin)) return;
+
+        var liens = [
+            { cle: 'carte', href: url('lieux', '#carte') },
+            { cle: 'pres', href: url('lieux', '?pres=1#carte') },
+            { cle: 'lieux', href: url('lieux') }
+        ];
+        var barre = document.createElement('nav');
+        barre.className = 'barre-carte';
+        barre.setAttribute('aria-label', t('barre.aria'));
+        barre.innerHTML = liens.map(function (l) {
+            return '<a class="barre-carte-lien barre-carte-lien--' + l.cle + '" href="' + l.href + '">' +
+                icone(l.cle) + '<span>' + t('barre.' + l.cle) + '</span></a>';
+        }).join('');
+        document.body.appendChild(barre);
+        document.body.classList.add('avec-barre-carte');
+
+        var burger = document.getElementById('navBurger');
+        if (burger && !document.querySelector('.nav-carte')) {
+            var raccourci = document.createElement('a');
+            raccourci.className = 'nav-carte';
+            raccourci.href = url('lieux', '#carte');
+            raccourci.setAttribute('aria-label', t('barre.ouvrirCarte'));
+            raccourci.innerHTML = icone('carte');
+            burger.parentNode.insertBefore(raccourci, burger);
+        }
+
+        var couverture = document.querySelector('[data-cover-cta]');
+        if (couverture && 'IntersectionObserver' in window) {
+            barre.classList.add('is-cachee');
+            new IntersectionObserver(function (entrees) {
+                var e = entrees[0];
+                // Cachée tant que les boutons de la couverture sont à l'écran ou plus bas
+                barre.classList.toggle('is-cachee', e.isIntersecting || e.boundingClientRect.top > 0);
+            }).observe(couverture);
+        }
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', accesCarte);
+    else accesCarte();
 })();

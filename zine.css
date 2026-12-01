@@ -344,19 +344,25 @@
 }
 
 /* =====================
-   Couverture
+   Couverture : le plan du quartier en grand, le titre et les envies
+   (ordinateur : texte à gauche, plan à droite ; mobile : le plan d'abord)
    ===================== */
 .zine-cover {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    grid-template-areas: "texte plan";
     align-items: center;
-    gap: 40px;
+    gap: 48px;
     max-width: 1280px;
     min-height: calc(100vh - 52px);
     min-height: calc(100svh - 52px);
     margin: 0 auto;
-    padding: 48px 40px 72px;
+    padding: 40px 40px 64px;
+}
+
+.zine-cover-text {
+    grid-area: texte;
 }
 
 .zine-cover-meta {
@@ -405,14 +411,23 @@
     gap: 22px 28px;
 }
 
-/* Coupon « L'app Cours Ju » : à découper en pointillés, posé sous les boutons */
+/* Coupon « L'app Cours Ju » : à découper en pointillés (après les coups de cœur) */
+.zine-coupon-page {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.zine-coupon-page[hidden] {
+    display: none;
+}
+
 .zine-coupon {
     position: relative;
     display: flex;
     align-items: center;
     gap: 14px 16px;
     max-width: 520px;
-    margin-top: 36px;
+    margin: 0 auto;
     padding: 16px 18px;
     background: var(--paper-grain), var(--paper);
     color: var(--ink);
@@ -481,52 +496,125 @@
     }
 }
 
-/* Collage : cinq photos posées, positions fixes, rotations variables */
-.zine-cover-collage {
+/* Le plan : une feuille scotchée, un point par lieu, deux photos épinglées */
+.zine-cover-map {
+    grid-area: plan;
     position: relative;
-    aspect-ratio: 1 / 1.02;
-    max-height: 760px;
+    justify-self: center;
+    width: min(100%, calc((100svh - 150px) / 1.02));
 }
 
-.zine-cover-collage .zine-scrap {
+.zine-cover-plan {
+    display: block;
+    padding: 16px;
+    color: var(--ink);
+    text-decoration: none;
+    transform: rotate(-1deg);
+    transition: transform 0.25s;
+}
+
+.zine-cover-plan .zine-plan-drawing {
+    aspect-ratio: 1 / 1;
+}
+
+a.zine-cover-plan:hover {
+    transform: rotate(0deg) translateY(-4px);
+}
+
+.zine-cover-plan-stamp {
     position: absolute;
-    width: var(--w, 40%);
-    left: var(--x, 0);
-    top: var(--y, 0);
-    /* --r-jitter : petite variation tirée par home.js à chaque visite */
-    transform: rotate(calc(var(--r, 0deg) + var(--r-jitter, 0deg)));
+    left: 28px;
+    bottom: 40px;
+    z-index: 3;
+    background: var(--paper);
+    font-size: clamp(17px, 1.7vw, 22px);
+    white-space: nowrap;
+    transform: rotate(-5deg);
+    pointer-events: none;
 }
 
-.zine-cover-collage .zine-scrap:nth-child(1) { --x: 2%;  --y: 3%;  --w: 34%; --r: -6deg;  z-index: 1; }
-.zine-cover-collage .zine-scrap:nth-child(2) { --x: 52%; --y: 0%;  --w: 33%; --r: 5deg;   z-index: 2; }
-.zine-cover-collage .zine-scrap:nth-child(3) { --x: 27%; --y: 29%; --w: 35%; --r: 1.5deg; z-index: 4; }
-.zine-cover-collage .zine-scrap:nth-child(4) { --x: 64%; --y: 46%; --w: 31%; --r: -4deg;  z-index: 3; }
-.zine-cover-collage .zine-scrap:nth-child(5) { --x: 4%;  --y: 54%; --w: 30%; --r: 7deg;   z-index: 3; }
-
-/* Au survol, la photo se redresse et se soulève de la table */
-.zine-scrap {
-    transition: transform 0.3s cubic-bezier(0.3, 1.3, 0.5, 1), box-shadow 0.3s;
-}
-
-.zine-scrap:hover {
-    transform: rotate(0deg) translateY(-6px) scale(1.03);
-    box-shadow: 0 28px 50px rgba(0, 0, 0, 0.6), 0 6px 14px rgba(0, 0, 0, 0.35);
-}
-
-.zine-cover-collage .zine-scrap:hover {
-    z-index: 5;
-}
-
-.zine-cover-stamp {
+.zine-cover-plan .zine-plan-credit {
     position: absolute;
-    right: 4%;
-    bottom: 2%;
-    z-index: 6;
-    font-size: clamp(28px, 3.4vw, 44px);
-    padding: 6px 18px 4px;
-    border-width: 4px;
-    transform: rotate(-12deg);
+    right: 22px;
+    bottom: 20px;
+    margin: 0;
+    padding: 1px 4px;
+    background: rgba(235, 229, 214, 0.85);
 }
+
+/* Photos épinglées sur les bords du plan (tirées au hasard, home.js) */
+.zine-cover-pin {
+    position: absolute;
+    z-index: 4;
+    width: 24%;
+    pointer-events: none;
+}
+
+.zine-cover-pin:nth-of-type(1) { top: -4%; right: -5%; transform: rotate(calc(7deg + var(--r-jitter, 0deg))); }
+.zine-cover-pin:nth-of-type(2) { bottom: 14%; left: -7%; transform: rotate(calc(-6deg + var(--r-jitter, 0deg))); }
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Les points tombent d'abord, le tampon et les photos ensuite */
+    .zine-cover-plan-stamp {
+        animation: zine-tampon 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) 1.05s both;
+    }
+
+    .zine-cover-pin {
+        animation: zine-pin 0.5s cubic-bezier(0.3, 1.3, 0.5, 1) both;
+    }
+
+    .zine-cover-pin:nth-of-type(1) { animation-delay: 0.5s; }
+    .zine-cover-pin:nth-of-type(2) { animation-delay: 0.7s; }
+}
+
+@keyframes zine-tampon {
+    from { opacity: 0; scale: 1.6; }
+    to { opacity: 1; scale: 1; }
+}
+
+@keyframes zine-pin {
+    from { opacity: 0; translate: 0 -18px; }
+    to { opacity: 1; translate: 0 0; }
+}
+
+/* Boutons de la couverture */
+.zine-btn-icon {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    align-self: center;
+}
+
+/* Tu as envie de… : les étiquettes allument les points sur le plan */
+.zine-cover-envies {
+    margin-top: 36px;
+}
+
+.zine-cover-envies-title {
+    margin-bottom: 14px;
+    font-size: 15px;
+    color: var(--text-muted);
+}
+
+.zine-cover .zine-envies-list {
+    gap: 12px 10px;
+}
+
+.zine-cover .zine-dymo {
+    padding: 7px 12px 6px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.zine-cover .zine-dymo.is-active {
+    background: var(--paper);
+    color: var(--ink);
+    text-shadow: none;
+}
+
 
 /* =====================
    Frise : la rue
@@ -703,17 +791,7 @@
     text-underline-offset: 4px;
 }
 
-/* =====================
-   p. 1 — Par envie
-   ===================== */
-.zine-envies-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(260px, 340px);
-    gap: 56px;
-    align-items: start;
-    margin-top: 28px;
-}
-
+/* Étiquettes des envies (couverture) */
 .zine-envies-list {
     list-style: none;
     display: flex;
@@ -721,17 +799,13 @@
     gap: 18px 16px;
 }
 
+.zine-envies-list li[hidden] {
+    display: none;
+}
+
 .zine-envies-list li:nth-child(3n + 1) .zine-dymo { --r: -2deg; }
 .zine-envies-list li:nth-child(3n + 2) .zine-dymo { --r: 1.5deg; }
 .zine-envies-list li:nth-child(3n) .zine-dymo { --r: -0.5deg; }
-
-.zine-envie-preview {
-    --r: 3deg;
-}
-
-.zine-envie-preview[hidden] {
-    display: none;
-}
 
 /* =====================
    p. 2 — Je vais…
@@ -777,65 +851,11 @@
 }
 
 /* =====================
-   p. 3 — Le plan
+   Le plan (couverture)
    ===================== */
-.zine-plan-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-    gap: 56px;
-    align-items: center;
-}
-
-.zine-plan-sheet {
-    display: block;
-    padding: 18px;
-}
-
-/* Tout le plan est un lien vers la carte */
-a.zine-plan-sheet {
-    color: var(--ink);
-    text-decoration: none;
-    cursor: pointer;
-}
-
-a.zine-plan-sheet:hover {
-    transform: rotate(0deg) translateY(-4px);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    /* Reprend la transition d'apparition ([data-pose]) en y ajoutant le survol */
-    .zine-js a.zine-plan-sheet[data-pose] {
-        transition: opacity 0.5s ease, translate 0.6s cubic-bezier(0.3, 1.3, 0.5, 1), rotate 0.6s cubic-bezier(0.3, 1.3, 0.5, 1), transform 0.25s;
-        transition-delay: var(--pose-delay, 0s), var(--pose-delay, 0s), var(--pose-delay, 0s), 0s;
-    }
-}
-
-.zine-plan-open {
-    position: absolute;
-    left: 32px;
-    bottom: 52px;
-    z-index: 3;
-    background: var(--paper);
-    font-size: 20px;
-    white-space: nowrap;
-    transform: rotate(-6deg);
-    pointer-events: none;
-    transition: opacity 0.25s;
-}
-
-/* Sur ordinateur, le tampon apparaît au survol ; au doigt, il reste visible */
-@media (hover: hover) {
-    .zine-plan-open {
-        opacity: 0;
-    }
-
-    a.zine-plan-sheet:hover .zine-plan-open {
-        opacity: 1;
-    }
-}
-
 .zine-plan-drawing {
     aspect-ratio: 1000 / 1099;
+    overflow: hidden;
     color: var(--ink);
 }
 
@@ -848,12 +868,24 @@ a.zine-plan-sheet:hover {
 .zine-plan-dot {
     stroke: var(--paper);
     stroke-width: 3;
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: opacity 0.25s, scale 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+/* Une envie choisie : ses points grossissent, les autres s'effacent */
+.has-envie .zine-plan-dot {
+    opacity: 0.16;
+    scale: 0.7;
+}
+
+.has-envie .zine-plan-dot.is-on {
+    opacity: 1;
+    scale: 1.45;
 }
 
 @media (prefers-reduced-motion: no-preference) {
     .zine-plan-dot {
-        transform-box: fill-box;
-        transform-origin: center;
         animation: zine-dot 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) both;
         animation-delay: var(--d, 0s);
     }
@@ -871,311 +903,32 @@ a.zine-plan-sheet:hover {
     text-align: right;
 }
 
-.zine-stats {
-    display: grid;
-    grid-template-columns: repeat(3, auto);
-    justify-content: start;
-    gap: 8px 36px;
-    margin: 8px 0 28px;
-}
-
-.zine-stats div {
-    display: flex;
-    flex-direction: column-reverse;
-}
-
-.zine-stats dd {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: clamp(54px, 6vw, 80px);
-    font-weight: 700;
-    line-height: 0.9;
-    color: var(--accent);
-}
-
-.zine-stats dt {
-    min-height: 2.6em;   /* légendes sur 1 ou 2 lignes : chiffres alignés */
-    max-width: 9em;
-    font-family: var(--font-type);
-    font-size: 13px;
-    line-height: 1.3;
-    color: var(--text-muted);
-}
-
-/* =====================
-   p. 4 — Le Mag
-   ===================== */
-/* Deux feuilles posées côte à côte : le dernier article et le précédent */
-.zine-mag-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 48px;
-    align-items: start;
-}
-
-.zine-mag-sheet {
-    padding: 16px;
-}
-
-.zine-mag-link {
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-    height: 100%;
-    color: var(--ink);
-    text-decoration: none;
-}
-
-.zine-mag-photo {
-    display: block;
-    overflow: hidden;
-}
-
-.zine-mag-photo img {
-    display: block;
-    width: 100%;
-    height: auto;
-    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.zine-mag-link:hover .zine-mag-photo img {
-    transform: scale(1.03);
-}
-
-.zine-mag-body {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 0 10px 8px;
-}
-
-/* Le tampon déborde sur la photo, en haut à droite */
-.zine-mag-body .zine-stamp {
-    position: absolute;
-    top: -46px;
-    right: 6px;
-    background: rgba(236, 228, 211, 0.85);
-}
-
-.zine-mag-body .zine-sheet-title {
-    font-size: clamp(26px, 2.6vw, 34px);
-}
-
-.zine-mag-body .zine-sheet-title {
-    margin-bottom: 14px;
-}
-
-.zine-mag-lede {
-    font-family: 'Newsreader', Georgia, serif;
-    font-size: 18px;
-    line-height: 1.5;
-}
-
-.zine-mag-cta {
-    margin-top: 20px;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 17px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent);
-}
-
-.zine-mag-all {
-    display: inline-block;
-    margin-top: 36px;
-}
-
-/* =====================
-   p. 5 — Le quartier
-   ===================== */
-.zine-quartier-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    gap: 64px;
-    align-items: center;
-}
-
-.zine-quartier-photo img {
-    aspect-ratio: 4 / 3;
-}
-
-.zine-quote {
-    margin-bottom: 22px;
-    font-size: clamp(40px, 5.4vw, 72px);
-    line-height: 0.95;
-    text-align: left;
-    color: var(--text);
-}
-
-.zine-quote em {
-    font-style: normal;
-    color: var(--accent);
-}
-
-.zine-quartier-text p {
-    max-width: 32em;
-    margin-bottom: 24px;
-    font-family: 'Newsreader', Georgia, serif;
-    font-size: 19px;
-    line-height: 1.55;
-    color: #d8d3c9;
-}
-
-.zine-ensemble {
-    margin-top: 88px;
-    padding-top: 36px;
-    border-top: 1px dashed var(--border-hover);
-}
-
-.zine-ensemble-text {
-    max-width: 34em;
-    margin-bottom: 36px;
-    font-family: 'Newsreader', Georgia, serif;
-    font-size: 19px;
-    color: #d8d3c9;
-}
-
-.zine-ensemble-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 36px;
-}
-
-.zine-scrap--small {
-    width: 200px;
-}
-
-/* =====================
-   p. 6 — Sortir ce mois
-   ===================== */
-.zine-flyers {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 40px;
-    margin-top: 28px;
-}
-
-.zine-flyer {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 30px 28px 26px;
-    color: var(--ink);
-    text-decoration: none;
-    transition: transform 0.25s;
-}
-
-.zine-flyer:hover {
-    transform: rotate(0deg) translateY(-4px);
-}
-
-.zine-flyer-logo {
-    display: grid;
-    place-items: center;
-    width: 64px;
-    height: 64px;
-    margin-bottom: 6px;
-    background: #0c0c0b;
-    border-radius: 3px;
-    transform: rotate(-4deg);
-}
-
-.zine-flyer-logo img {
-    max-width: 44px;
-    max-height: 44px;
-    image-rendering: auto;
-}
-
-.zine-flyer-logo--wide {
-    width: auto;
-    padding: 6px 10px;
-}
-
-.zine-flyer-logo--wide img {
-    max-width: 120px;
-    max-height: 48px;
-}
-
-.zine-flyer-title {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 30px;
-    font-weight: 700;
-    line-height: 1;
-    text-transform: uppercase;
-}
-
-.zine-flyer-text {
-    font-family: 'Newsreader', Georgia, serif;
-    font-size: 17px;
-    line-height: 1.5;
-}
-
-.zine-flyer-cta {
-    margin-top: auto;
-    padding-top: 8px;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--accent);
-}
-
-/* =====================
-   Apparition : les objets se posent sur la table
-   ===================== */
-@media (prefers-reduced-motion: no-preference) {
-    .zine-js [data-pose] {
-        opacity: 0;
-        translate: 0 28px;
-        rotate: 5deg;
-        transition: opacity 0.5s ease, translate 0.6s cubic-bezier(0.3, 1.3, 0.5, 1), rotate 0.6s cubic-bezier(0.3, 1.3, 0.5, 1);
-        transition-delay: var(--pose-delay, 0s);
-    }
-
-    .zine-js [data-pose].is-posed {
-        opacity: 1;
-        translate: 0 0;
-        rotate: 0deg;
-    }
-
-    /* Photos posées : l'apparition garde ses délais, le survol réagit tout de suite */
-    .zine-js .zine-scrap[data-pose] {
-        transition: opacity 0.5s ease, translate 0.6s cubic-bezier(0.3, 1.3, 0.5, 1), rotate 0.6s cubic-bezier(0.3, 1.3, 0.5, 1),
-            transform 0.3s cubic-bezier(0.3, 1.3, 0.5, 1), box-shadow 0.3s;
-        transition-delay: var(--pose-delay, 0s), var(--pose-delay, 0s), var(--pose-delay, 0s), 0s, 0s;
-    }
-}
 
 /* =====================
    Écrans moyens
    ===================== */
 @media (max-width: 1000px) {
+    /* Le plan d'abord, le titre ensuite */
     .zine-cover {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "plan" "texte";
         min-height: 0;
-        padding-top: 36px;
+        padding-top: 28px;
+        gap: 32px;
     }
 
-    /* Le titre d'abord, le collage ensuite */
-    .zine-cover-collage {
-        width: min(100%, 640px);
-        margin: 0 auto;
+    .zine-cover-map {
+        width: min(100%, 600px);
     }
 
     .zine-spread,
-    .zine-plan-grid,
-    .zine-quartier-grid,
-    .zine-envies-grid {
+    .zine-quartier-grid {
         grid-template-columns: 1fr;
         gap: 48px;
     }
 
     .zine-toc {
         margin-top: 0;
-    }
-
-    .zine-envie-preview {
-        max-width: 320px;
     }
 
     .zine-mag-grid {
@@ -1192,27 +945,97 @@ a.zine-plan-sheet:hover {
         padding: 72px 20px;
     }
 
+    /* Premier écran d'un téléphone : le plan, le titre, les deux boutons */
     .zine-cover {
-        padding: 24px 20px 56px;
-        gap: 28px;
+        padding: 12px 16px 40px;
+        gap: 18px;
     }
 
-    .zine-cover-collage .zine-scrap:nth-child(4),
-    .zine-cover-collage .zine-scrap:nth-child(5) {
+    .zine-cover-plan {
+        padding: 9px;
+        transform: rotate(-0.6deg);
+    }
+
+    .zine-cover-plan .zine-plan-drawing {
+        aspect-ratio: 1 / 0.96;
+    }
+
+    .zine-cover-plan-stamp {
+        left: 16px;
+        bottom: 30px;
+        padding: 4px 12px 3px;
+        font-size: 16px;
+    }
+
+    .zine-cover-plan .zine-plan-credit {
+        right: 12px;
+        bottom: 12px;
+        font-size: 9px;
+    }
+
+    .zine-cover-pin {
+        width: 21%;
+    }
+
+    .zine-cover-pin:nth-of-type(1) { top: -3%; right: -2%; }
+    .zine-cover-pin:nth-of-type(2) { bottom: auto; top: 30%; left: -3%; }
+
+    .zine-cover-meta {
+        margin-bottom: 8px;
+        font-size: 12px;
+    }
+
+    .zine-cover-title {
+        font-size: clamp(40px, 12.5vw, 54px);
+    }
+
+    .zine-cover-tagline {
+        margin: 10px 0 16px;
+        font-size: 17px;
+    }
+
+    .zine-cover-actions {
+        gap: 10px;
+    }
+
+    .zine-cover-actions .zine-btn {
+        justify-content: center;
+        gap: 8px;
+        padding: 13px 12px;
+        font-size: 14px;
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+    }
+
+    .zine-cover-actions .zine-btn--primary {
+        flex: 1 1 auto;
+    }
+
+    /* Les envies défilent sur une ligne, au pouce */
+    .zine-cover-envies {
+        margin-top: 24px;
+    }
+
+    .zine-cover-envies-title {
+        margin-bottom: 4px;
+    }
+
+    .zine-cover .zine-envies-list {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        margin: 0 -16px;
+        padding: 10px 16px 14px;
+        scroll-snap-type: x proximity;
+        scrollbar-width: none;
+    }
+
+    .zine-cover .zine-envies-list::-webkit-scrollbar {
         display: none;
     }
 
-    .zine-cover-collage .zine-scrap:nth-child(1) { --x: 2%;  --y: 4%;  --w: 44%; }
-    .zine-cover-collage .zine-scrap:nth-child(2) { --x: 52%; --y: 0%;  --w: 44%; }
-    .zine-cover-collage .zine-scrap:nth-child(3) { --x: 25%; --y: 36%; --w: 46%; }
-
-    .zine-cover-collage {
-        aspect-ratio: 1 / 1.1;
-    }
-
-    .zine-cover-stamp {
-        bottom: 0;
-        right: 2%;
+    .zine-cover .zine-envies-list li {
+        flex: none;
+        scroll-snap-align: start;
     }
 
     .zine-edito,
@@ -1233,10 +1056,6 @@ a.zine-plan-sheet:hover {
 
     .zine-polaroids .zine-polaroid:nth-child(2) {
         margin-top: 0;
-    }
-
-    .zine-stats {
-        gap: 8px 22px;
     }
 
     .zine-scrap--small {

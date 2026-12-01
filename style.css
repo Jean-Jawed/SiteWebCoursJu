@@ -2116,3 +2116,123 @@ a {
         justify-content: center;
     }
 }
+
+/* =====================
+   Accès à la carte (créés par i18n/ui.js sur toutes les pages, sauf la page Lieux)
+   - .nav-carte : icône « carte » dans le bandeau, à côté du menu (mobile)
+   - .barre-carte : barre fixe en bas d'écran, sous le pouce (mobile)
+   ===================== */
+.nav-carte,
+.barre-carte {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .nav-carte {
+        order: 4;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        margin-right: -8px;
+        color: var(--accent);
+    }
+
+    .nav-carte svg {
+        width: 24px;
+        height: 24px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linejoin: round;
+    }
+
+    .barre-carte {
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+        z-index: 950;
+        display: grid;
+        grid-template-columns: 1.15fr 1fr 1fr;
+        gap: 4px;
+        padding: 5px;
+        background: rgba(20, 20, 18, 0.94);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+        transition: transform 0.3s cubic-bezier(0.3, 1.2, 0.5, 1), opacity 0.2s;
+    }
+
+    .barre-carte.is-cachee {
+        transform: translateY(calc(100% + 24px));
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .barre-carte-lien {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 48px;
+        padding: 0 8px;
+        border-radius: 11px;
+        color: var(--text);
+        font-family: 'Barlow Condensed', sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+    .barre-carte-lien svg {
+        flex: none;
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    /* « Carte » : l'action principale, en couleur */
+    .barre-carte-lien--carte {
+        background: var(--accent);
+        color: #fff;
+    }
+
+    .barre-carte-lien:active {
+        transform: scale(0.97);
+    }
+
+    .barre-carte-lien:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+    }
+
+    /* La barre ne masque jamais le bas de page */
+    body.avec-barre-carte {
+        padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    }
+}
+
+@media (max-width: 360px) {
+    .barre-carte-lien {
+        gap: 5px;
+        font-size: 13px;
+        letter-spacing: 0.04em;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .barre-carte {
+        transition: none;
+    }
+}
