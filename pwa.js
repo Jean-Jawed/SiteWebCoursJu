@@ -9,6 +9,8 @@
 
 (() => {
     const IOS_DONE_KEY = 'pwa-ios-installed';
+    const FIRST_LAUNCH_KEY = 'pwa-premier-lancement';
+    const SESSION_LAUNCH_KEY = 'pwa-lancement';
 
     // =====================
     // Service worker
@@ -39,8 +41,58 @@
         try { localStorage.setItem(key, value); } catch (_) {}
     }
 
+    function sessionGet(key) {
+        try { return sessionStorage.getItem(key); } catch (_) { return null; }
+    }
+
+    function sessionSet(key, value) {
+        try { sessionStorage.setItem(key, value); } catch (_) {}
+    }
+
+    function platform() {
+        if (isIOS) return 'ios';
+        return /Android/i.test(navigator.userAgent) ? 'android' : 'desktop';
+    }
+
+    // =====================
+    // Mesure (websites-monitoring)
+    // =====================
+    // window.monitoringTrack(action, cible) est exposé par le script de suivi,
+    // chargé en fin de <body>. Résultat de la promesse :
+    //   true / false : envoi réussi / échoué (version actuelle du script)
+    //   undefined    : envoyé, sans retour (ancienne version du script en cache)
+    //   null         : script absent (hors ligne, bloqueur) : rien n'est parti
+    function monitor(action, target) {
+        const send = () => (typeof window.monitoringTrack === 'function'
+            ? window.monitoringTrack(action, target || null)
+            : null);
+        if (typeof window.monitoringTrack === 'function' || document.readyState === 'complete') {
+            return Promise.resolve(send());
+        }
+        return new Promise(resolve => {
+            window.addEventListener('load', () => resolve(send()), { once: true });
+        });
+    }
+
     function track(name, params = {}) {
         if (typeof window.gtag === 'function') window.gtag('event', name, params);
+        monitor(name, params.platform || params.outcome);
+    }
+
+    // Ouvertures depuis l'icône (app installée) : une par session, et la toute
+    // première une seule fois par appareil. Sur iPhone, c'est le seul moyen de
+    // compter les installations (Safari ne signale pas l'ajout à l'écran d'accueil),
+    // et l'app installée a son propre stockage, distinct de celui de Safari.
+    function trackLaunch() {
+        if (!isStandalone() || sessionGet(SESSION_LAUNCH_KEY)) return;
+        sessionSet(SESSION_LAUNCH_KEY, '1');
+        monitor('pwa_lancement', platform());
+
+        if (storageGet(FIRST_LAUNCH_KEY) === '1') return;
+        monitor('pwa_premier_lancement', platform()).then(sent => {
+            // Échec ou script absent : on réessaiera à la prochaine ouverture
+            if (sent !== false && sent !== null) storageSet(FIRST_LAUNCH_KEY, '1');
+        });
     }
 
     // =====================
@@ -72,7 +124,7 @@
     window.addEventListener('appinstalled', () => {
         deferredPrompt = null;
         setCtaVisible(false);
-        track('pwa_installed', { platform: 'prompt' });
+        track('pwa_installed', { platform: platform() });
     });
 
     standaloneQuery.addEventListener?.('change', refresh);
@@ -131,7 +183,8 @@
             iosDialog.querySelector('[data-pwa-close]').addEventListener('click', () => iosDialog.close());
             iosDialog.querySelector('[data-pwa-done]').addEventListener('click', () => {
                 storageSet(IOS_DONE_KEY, '1');
-                track('pwa_installed', { platform: 'ios' });
+                // Simple déclaration : le vrai compte iPhone est pwa_premier_lancement
+                track('pwa_ios_declare', { platform: 'ios' });
                 iosDialog.close();
                 refresh();
             });
@@ -151,5 +204,6 @@
             btn.addEventListener('click', onInstallClick);
         });
         refresh();
+        trackLaunch();
     });
 })();
