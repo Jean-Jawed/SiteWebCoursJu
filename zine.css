@@ -904,6 +904,261 @@ a.zine-cover-plan:hover {
 }
 
 
+/* Au survol, la photo se redresse et se soulève de la table */
+.zine-scrap {
+    transition: transform 0.3s cubic-bezier(0.3, 1.3, 0.5, 1), box-shadow 0.3s;
+}
+
+.zine-scrap:hover {
+    transform: rotate(0deg) translateY(-6px) scale(1.03);
+    box-shadow: 0 28px 50px rgba(0, 0, 0, 0.6), 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+/* =====================
+   p. 3 — Le Mag
+   ===================== */
+/* Deux feuilles posées côte à côte : le dernier article et le précédent */
+.zine-mag-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px;
+    align-items: start;
+}
+
+.zine-mag-sheet {
+    padding: 16px;
+}
+
+.zine-mag-link {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    height: 100%;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.zine-mag-photo {
+    display: block;
+    overflow: hidden;
+}
+
+.zine-mag-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.zine-mag-link:hover .zine-mag-photo img {
+    transform: scale(1.03);
+}
+
+.zine-mag-body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0 10px 8px;
+}
+
+/* Le tampon déborde sur la photo, en haut à droite */
+.zine-mag-body .zine-stamp {
+    position: absolute;
+    top: -46px;
+    right: 6px;
+    background: rgba(236, 228, 211, 0.85);
+}
+
+.zine-mag-body .zine-sheet-title {
+    font-size: clamp(26px, 2.6vw, 34px);
+}
+
+.zine-mag-body .zine-sheet-title {
+    margin-bottom: 14px;
+}
+
+.zine-mag-lede {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.zine-mag-cta {
+    margin-top: 20px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.zine-mag-all {
+    display: inline-block;
+    margin-top: 36px;
+}
+
+/* =====================
+   p. 4 — Le quartier
+   ===================== */
+.zine-quartier-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 64px;
+    align-items: center;
+}
+
+.zine-quartier-photo img {
+    aspect-ratio: 4 / 3;
+}
+
+.zine-quote {
+    margin-bottom: 22px;
+    font-size: clamp(40px, 5.4vw, 72px);
+    line-height: 0.95;
+    text-align: left;
+    color: var(--text);
+}
+
+.zine-quote em {
+    font-style: normal;
+    color: var(--accent);
+}
+
+.zine-quartier-text p {
+    max-width: 32em;
+    margin-bottom: 24px;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 19px;
+    line-height: 1.55;
+    color: #d8d3c9;
+}
+
+.zine-ensemble {
+    margin-top: 88px;
+    padding-top: 36px;
+    border-top: 1px dashed var(--border-hover);
+}
+
+.zine-ensemble-text {
+    max-width: 34em;
+    margin-bottom: 36px;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 19px;
+    color: #d8d3c9;
+}
+
+.zine-ensemble-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 36px;
+}
+
+.zine-scrap--small {
+    width: 200px;
+}
+
+/* =====================
+   p. 5 — Sortir ce mois
+   ===================== */
+.zine-flyers {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+    margin-top: 28px;
+}
+
+.zine-flyer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 30px 28px 26px;
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform 0.25s;
+}
+
+.zine-flyer:hover {
+    transform: rotate(0deg) translateY(-4px);
+}
+
+.zine-flyer-logo {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 6px;
+    background: #0c0c0b;
+    border-radius: 3px;
+    transform: rotate(-4deg);
+}
+
+.zine-flyer-logo img {
+    max-width: 44px;
+    max-height: 44px;
+    image-rendering: auto;
+}
+
+.zine-flyer-logo--wide {
+    width: auto;
+    padding: 6px 10px;
+}
+
+.zine-flyer-logo--wide img {
+    max-width: 120px;
+    max-height: 48px;
+}
+
+.zine-flyer-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.zine-flyer-text {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+.zine-flyer-cta {
+    margin-top: auto;
+    padding-top: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+/* =====================
+   Apparition : les objets se posent sur la table
+   ===================== */
+@media (prefers-reduced-motion: no-preference) {
+    .zine-js [data-pose] {
+        opacity: 0;
+        translate: 0 28px;
+        rotate: 5deg;
+        transition: opacity 0.5s ease, translate 0.6s cubic-bezier(0.3, 1.3, 0.5, 1), rotate 0.6s cubic-bezier(0.3, 1.3, 0.5, 1);
+        transition-delay: var(--pose-delay, 0s);
+    }
+
+    .zine-js [data-pose].is-posed {
+        opacity: 1;
+        translate: 0 0;
+        rotate: 0deg;
+    }
+
+    /* Photos posées : l'apparition garde ses délais, le survol réagit tout de suite */
+    .zine-js .zine-scrap[data-pose] {
+        transition: opacity 0.5s ease, translate 0.6s cubic-bezier(0.3, 1.3, 0.5, 1), rotate 0.6s cubic-bezier(0.3, 1.3, 0.5, 1),
+            transform 0.3s cubic-bezier(0.3, 1.3, 0.5, 1), box-shadow 0.3s;
+        transition-delay: var(--pose-delay, 0s), var(--pose-delay, 0s), var(--pose-delay, 0s), 0s, 0s;
+    }
+}
+
 /* =====================
    Écrans moyens
    ===================== */
