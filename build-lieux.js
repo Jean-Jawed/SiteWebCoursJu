@@ -12,7 +12,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import {
     FAMILLES, TEXTES, cardHTML, familleDuLieu, nomFamille, nomCategorie, nomTag, icone, aUneIcone,
-    photosDuLieu, publicUrlFromPath, urlFiche, urlItineraire, urlInstagram, adresseCourte, prixTexte,
+    photosDuLieu, publicUrlFromPath, urlFiche, urlItineraire, urlInstagram, comptesInstagram, adresseCourte, prixTexte,
     descriptionDuLieu, descriptionLongue, escapeHtml, triParNom, distance
 } from './lieux-commun.js';
 
@@ -220,13 +220,14 @@ function injecterListe(htmlPath, lieux, avecFiche, ctx) {
 function lieuJsonLd(lieu, { lang }) {
     const desc = descriptionDuLieu(lieu, lang).texte;
     const images = photosDuLieu(lieu).map(p => publicUrlFromPath(p.image));
-    const instagram = lieu.instagram ? urlInstagram(lieu.instagram) : undefined;
+    const instagrams = comptesInstagram(lieu.instagram).map(urlInstagram);
+    const instagram = instagrams[0];
     const item = {
         "@type": "LocalBusiness",
         "name": lieu.nom,
         "url": lieu.slug ? SITE + urlFiche(lieu.slug, lang) : (lieu.site || instagram)
     };
-    const sameAs = [lieu.site, instagram].filter(Boolean);
+    const sameAs = [lieu.site, ...instagrams].filter(Boolean);
     if (sameAs.length) item.sameAs = sameAs;
     if (desc) item.description = desc;
     if (images.length) item.image = images.length > 1 ? images : images[0];
@@ -327,7 +328,8 @@ function ficheHTML(lieu, tous, ctx, nav, footer) {
     if (prixTexte(lieu.prix)) infos.push([T.prix, `${prixTexte(lieu.prix)} <span class="fiche-info-note">${T.prixNiveaux[lieu.prix]}</span>`, null]);
     if (lieu.telephone) infos.push([T.telephone, `<a href="tel:${escapeHtml(lieu.telephone.replace(/[^\d+]/g, ''))}">${escapeHtml(lieu.telephone)}</a>`, 'telephone']);
     if (lieu.site) infos.push([T.site, `<a href="${escapeHtml(lieu.site)}" target="_blank" rel="noopener noreferrer">${escapeHtml(lieu.site.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a>`, 'site']);
-    if (lieu.instagram) infos.push(['Instagram', `<a href="${escapeHtml(urlInstagram(lieu.instagram))}" target="_blank" rel="noopener noreferrer">${escapeHtml(lieu.instagram)}</a>`, 'instagram']);
+    const comptes = comptesInstagram(lieu.instagram);
+    if (comptes.length) infos.push(['Instagram', comptes.map(c => `<a href="${escapeHtml(urlInstagram(c))}" target="_blank" rel="noopener noreferrer">${escapeHtml(c)}</a>`).join('<br>'), 'instagram']);
 
     // À deux pas : les 4 lieux les plus proches
     const voisins = lieu.latitude != null

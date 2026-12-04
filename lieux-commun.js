@@ -171,6 +171,12 @@ export function urlInstagram(compte) {
     return `https://instagram.com/${String(compte).replace(/^@/, '')}`;
 }
 
+// Un lieu peut avoir plusieurs comptes : « @lieu @gerant » (séparés par espaces, virgules ou points-virgules)
+export function comptesInstagram(valeur) {
+    return String(valeur || '').split(/[\s,;]+/).map(c => c.trim()).filter(Boolean)
+        .map(c => c.startsWith('@') ? c : `@${c}`);
+}
+
 // « 7 rue Crudère, 13006 Marseille » → « 7 rue Crudère »
 export function adresseCourte(adresse) {
     return (adresse || '').replace(/,?\s*\d{5}\s*Marseille.*$/i, '').trim();
