@@ -4,7 +4,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://cours-julien.fr/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://cours-julien.fr/"/>
@@ -13,7 +13,7 @@
   </url>
   <url>
     <loc>https://cours-julien.fr/en/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://cours-julien.fr/"/>
@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://cours-julien.fr/lieux.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://cours-julien.fr/lieux.html"/>
@@ -31,7 +31,7 @@
   </url>
   <url>
     <loc>https://cours-julien.fr/en/places.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://cours-julien.fr/lieux.html"/>
@@ -1390,6 +1390,20 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://cours-julien.fr/lieux/le-grand-duc.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://cours-julien.fr/en/places/le-grand-duc.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cours-julien.fr/lieux/le-grand-duc.html"/>
+  </url>
+  <url>
+    <loc>https://cours-julien.fr/lieux/le-jardin-d-a-cote.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cours-julien.fr/lieux/le-jardin-d-a-cote.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cours-julien.fr/en/places/le-jardin-d-a-cote.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cours-julien.fr/lieux/le-jardin-d-a-cote.html"/>
+  </url>
+  <url>
+    <loc>https://cours-julien.fr/en/places/le-jardin-d-a-cote.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cours-julien.fr/lieux/le-jardin-d-a-cote.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cours-julien.fr/en/places/le-jardin-d-a-cote.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cours-julien.fr/lieux/le-jardin-d-a-cote.html"/>
   </url>
   <url>
     <loc>https://cours-julien.fr/lieux/le-jean-jaures.html</loc>
