@@ -160,10 +160,15 @@
     box-shadow: 0 2px 0 #050505;
 }
 
-/* La rangée C a six cases : les sachets y sont un peu plus petits */
+/* Les rangées de six et sept cases : les sachets y sont un peu plus petits */
 .rangee--6 {
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 8px;
+}
+
+.rangee--7 {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
 }
 
 .slot-lien {
@@ -246,7 +251,8 @@
     overflow-wrap: anywhere;
 }
 
-.rangee--6 .sachet-nom {
+.rangee--6 .sachet-nom,
+.rangee--7 .sachet-nom {
     font-size: clamp(9px, 1.1vw, 11px);
 }
 
@@ -1248,7 +1254,7 @@
 
     .clavier {
         grid-column: 1 / -1;
-        grid-template-columns: repeat(10, 1fr);
+        grid-template-columns: repeat(11, 1fr);
         gap: 6px;
     }
 
@@ -1297,8 +1303,18 @@
         width: 64%;
     }
 
+    /* Les sept cases de la rangée C : quatre puis trois */
+    .rangee--7 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        row-gap: 10px;
+    }
+
+    .rangee--7 .sachet {
+        width: 78%;
+    }
+
     .clavier {
-        grid-template-columns: repeat(5, 1fr);
+        grid-template-columns: repeat(6, 1fr);
     }
 
     .sachet {
