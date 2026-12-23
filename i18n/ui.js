@@ -47,6 +47,7 @@
             'home.coeursVide': 'Pas encore de coups de cœur. <a href="{url}">Parcours tous les lieux</a>.',
             'home.voirLes': 'voir les {n} →',
             'home.voirSurCarte': { un: 'Le voir sur la carte', plusieurs: 'Les {n} sur la carte' },
+            'home.voirLieux': { un: 'Voir le lieu', plusieurs: 'Voir les {n} lieux' },
 
             // Barre d'accès rapide (mobile) et raccourci « carte » du bandeau
             'barre.aria': 'Accès rapide',
@@ -98,6 +99,7 @@
             'home.coeursVide': 'No picks yet. <a href="{url}">Browse all the places</a>.',
             'home.voirLes': 'see all {n} →',
             'home.voirSurCarte': { un: 'See it on the map', plusieurs: 'All {n} on the map' },
+            'home.voirLieux': { un: 'See the place', plusieurs: 'See all {n} places' },
 
             'barre.aria': 'Quick access',
             'barre.carte': 'Map',

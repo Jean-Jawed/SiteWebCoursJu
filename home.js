@@ -266,6 +266,8 @@ function initEnvies(lieux, categories) {
     const cta = document.querySelector('[data-cover-cta]');
     const planLien = document.querySelector('[data-plan-lien]');
     const ctaDefaut = { href: cta?.getAttribute('href'), html: cta?.innerHTML };
+    const stamp = document.querySelector('[data-plan-stamp]');
+    const stampDefaut = stamp?.textContent;
     let active = null;
 
     function appliquer(link, envie, items, main) {
@@ -287,21 +289,19 @@ function initEnvies(lieux, categories) {
         if (active && plan && plan.top + plan.height * 0.5 < 52) {
             window.scrollTo({ top: window.scrollY + plan.top - 64, behavior: reduceMotion ? 'auto' : 'smooth' });
         }
-        // Le tampon du plan compte les lieux de l'envie
-        document.querySelectorAll('.zine-cover-plan-stamp [data-stat="lieux"]').forEach(el => {
-            el.textContent = active ? items.length : lieux.length;
-        });
+        // Le tampon du plan annonce les lieux de l'envie sur la carte
+        if (stamp) stamp.textContent = active ? CJ.t('home.voirSurCarte', { n: items.length }) : stampDefaut;
 
+        // Le bouton orange mène à la liste (filtrée), le plan à la carte (filtrée)
+        const filtre = active ? `?filtre=${encodeURIComponent(main)}` : '';
+        if (planLien) planLien.href = CJ.url('lieux', `${filtre}#carte`);
         if (!cta) return;
         if (active) {
-            const href = CJ.url('lieux', `?filtre=${encodeURIComponent(main)}#carte`);
-            cta.href = href;
-            cta.innerHTML = `${escapeHtml(CJ.t('home.voirSurCarte', { n: items.length }))} <span aria-hidden="true">→</span>`;
-            if (planLien) planLien.href = href;
+            cta.href = CJ.url('lieux', filtre);
+            cta.innerHTML = `${escapeHtml(CJ.t('home.voirLieux', { n: items.length }))} <span aria-hidden="true">→</span>`;
         } else {
             cta.setAttribute('href', ctaDefaut.href);
             cta.innerHTML = ctaDefaut.html;
-            if (planLien) planLien.setAttribute('href', ctaDefaut.href);
         }
     }
 
@@ -452,9 +452,36 @@ async function initPlan(lieux, categories) {
 // =====================
 // Initialisation
 // =====================
+// =====================
+// Couverture — quelques points du plan « pingent » pour dire que la carte se touche
+// =====================
+function initPings() {
+    if (reduceMotion) return;
+    const svg = document.querySelector('[data-plan] svg');
+    const dots = [...(svg?.querySelectorAll('.zine-plan-dot') || [])];
+    if (!dots.length) return;
+    // Au cœur du quartier (centre de la vue), trois points assez espacés
+    const [x0, y0, w, h] = (svg.getAttribute('viewBox') || '0 0 0 0').split(/\s+/).map(Number);
+    const cx = x0 + w / 2, cy = y0 + h / 2, rayon = w * 0.22;
+    const proches = shuffle(dots.filter(d => Math.hypot(d.cx.baseVal.value - cx, d.cy.baseVal.value - cy) < rayon));
+    const choisis = [];
+    for (const d of proches) {
+        if (choisis.every(c => Math.hypot(c.cx.baseVal.value - d.cx.baseVal.value, c.cy.baseVal.value - d.cy.baseVal.value) > w * 0.12)) choisis.push(d);
+        if (choisis.length === 3) break;
+    }
+    choisis.forEach((dot, i) => {
+        const ping = dot.cloneNode(false);
+        ping.setAttribute('class', 'zine-plan-ping');
+        ping.removeAttribute('data-cats');
+        ping.style.setProperty('--p', `${(1.4 + i * 0.9).toFixed(1)}s`);
+        dot.before(ping);
+    });
+}
+
 async function init() {
     initEdition();
     initCover();
+    initPings();
     renderCoeursAttente();
     initFrise();
     initPose();

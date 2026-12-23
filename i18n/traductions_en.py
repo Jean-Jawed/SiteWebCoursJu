@@ -2857,6 +2857,11 @@ PAIRES = [
      r'''Shops'''),
     (r'''Oui&#8239;: la raclette aux oignons fondus et des baguettes végé''',
      r'''Yes: the raclette with melted onions, and veggie baguettes'''),
+    # Accueil : le bouton orange mène à la liste, le plan à la carte (23/12/2026)
+    (r'''Voir les <span data-stat="lieux">150</span> lieux''', r'''See all <span data-stat="lieux">150</span> places'''),
+    (r'''Ouvrir la carte des lieux''', r'''Open the map of places'''),
+    (r'''Ouvrir la carte''', r'''Open the map'''),
+
 ]
 
 
